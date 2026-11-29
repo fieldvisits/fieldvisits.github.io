@@ -5403,7 +5403,7 @@ async function printVisitReport() {
   printWindow.document.write("</style>");
   printWindow.document.write("</head><body>");
   // One printed company name at the top-right; no image/logo/graphic.
-  printWindow.document.write('<div class="print-company-name" style="direction:rtl;text-align:right;font-size:17px;font-weight:bold;margin:0 0 8px;">' + printedCompanyName + '</div>');
+  // Company/branch name intentionally not printed (removed per user request).
   printWindow.document.write(
     '<h1 class="print-report-title" style="margin: 8px 0 12px;">' +
       visitTitle +
@@ -5535,6 +5535,7 @@ const arabicLabels = {
     "operationmanager",
     "sectorhead",
     "summaryNotes",
+    "branchName",
   ]);
   // Identical heading + shaded field/table structure across all financing products.
   // Equipment 60% deliberately includes only the SME basic fields plus equipment fields.
