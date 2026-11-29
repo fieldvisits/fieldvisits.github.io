@@ -2716,6 +2716,14 @@ border-radius: 8px;
             <textarea id="engineNumber"></textarea>
           </div>
         </div>
+        <div class="form-group">
+          <label>نوع السيارة</label>
+          <select id="carType" dir="rtl">
+            <option value="">اختر نوع السيارة</option>
+            <option value="تجاري">تجاري</option>
+            <option value="ملاكي">ملاكي</option>
+          </select>
+        </div>
         <div class="grid-2">
           <div class="form-group">
             <label>ماركة السيارة والموديل</label>
@@ -2886,6 +2894,14 @@ border-radius: 8px;
         <div class="form-group">
           <label>الأشخاص الذين تمت مقابلتهم أثناء الزيارة وصفتهم</label>
           <textarea id="people"></textarea>
+        </div>
+        <div class="form-group">
+          <label>نوع السيارة</label>
+          <select id="carType" dir="rtl">
+            <option value="">اختر نوع السيارة</option>
+            <option value="تجاري">تجاري</option>
+            <option value="ملاكي">ملاكي</option>
+          </select>
         </div>
         <div class="grid-2">
           <div class="form-group">
@@ -4171,7 +4187,8 @@ document.addEventListener("DOMContentLoaded", () => {
     "وجود شركاء",
     "عدم التعرف علي العميل او النشاط",
     "صعوبة الاستعلام الميداني",
-    "عنوان النشاط غير مطابق للسجل"
+    "عنوان النشاط غير مطابق للسجل",
+    "أخرى"
 ];
   document.querySelectorAll(".summaryNotes").forEach((select) => {
     notes.forEach((note) => {
@@ -5515,6 +5532,7 @@ const arabicLabels = {
     chassisNumber: "رقم الشاسيه",
     engineNumber: "رقم الموتور",
     carModel: "ماركة السيارة والموديل",
+    carType: "نوع السيارة",
     carColor: "اللون",
     chassisFingerprint: "بصمة الشاسيه",
     engineFingerprint: "بصمة الماتور",
@@ -8390,7 +8408,7 @@ async function printFindingsReport(mode) {
     const esc=safeReportHtml;
     const companyQuery=document.getElementById('exportCompanySearch')?.value || 'جميع الشركات';
     let html=`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>${esc(title)}</title>
-<style>@page{size:A4;margin:10mm}body{font-family:Arial,Tahoma,sans-serif;color:#161616;font-size:12px;direction:rtl}h1{text-align:center;font-size:26px;margin:8px 0 13px}h2{font-size:15px;margin-top:18px}p{margin:5px 0}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid #444;padding:6px;vertical-align:top;text-align:right;overflow-wrap:anywhere;white-space:pre-wrap}th{background:#e6e6e6;-webkit-print-color-adjust:exact;print-color-adjust:exact}thead{display:table-header-group}tr{break-inside:avoid} .block{margin:12px 0}.summary{display:flex;gap:12px;flex-wrap:wrap;padding:7px;background:#ececec;-webkit-print-color-adjust:exact;print-color-adjust:exact}.summary span{padding:5px 10px;font-weight:bold}.note-head{background:#e9e9e9;padding:6px;font-weight:700;break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.case{border:1px solid #666;margin:10px 0;padding:8px;break-inside:avoid}.case p{line-height:1.7}.secondary{color:#424242}</style></head><body>
+<style>@page{size:A4;margin:10mm}body{font-family:Arial,Tahoma,sans-serif;color:#161616;font-size:14px;direction:rtl}h1{text-align:center;font-size:26px;margin:8px 0 13px}h2{font-size:15px;margin-top:18px}p{margin:5px 0}table{border-collapse:collapse;width:100%;table-layout:fixed}th,td{border:1px solid #444;padding:6px;vertical-align:top;text-align:right;overflow-wrap:anywhere;white-space:pre-wrap}th{background:#e6e6e6;-webkit-print-color-adjust:exact;print-color-adjust:exact}thead{display:table-header-group}tr{break-inside:avoid} .block{margin:12px 0}.summary{display:flex;gap:12px;flex-wrap:wrap;padding:7px;background:#ececec;-webkit-print-color-adjust:exact;print-color-adjust:exact}.summary span{padding:5px 10px;font-weight:bold}.note-head{background:#e9e9e9;padding:6px;font-weight:700;break-after:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.case{border:1px solid #666;margin:10px 0;padding:8px;break-inside:avoid}.case p{line-height:1.7}.secondary{color:#424242}</style></head><body>
 <h1>${esc(title)}</h1><p>الفترة: ${esc(reportPeriodText())} | الشركة: ${esc(companyQuery)}</p>
 <div class="summary"><span>إجمالي الحالات: ${selected.length}</span><span>السلبية: ${n}</span><span>للعلم: ${i}</span></div>`;
     if(mode==='summary') {
@@ -8554,6 +8572,71 @@ async function updateFollowStatus(id,status,comment){try{await new Promise((reso
 const followBaseLoad=loadSavedVisitsForEdit;loadSavedVisitsForEdit=async function(){const result=await followBaseLoad.apply(this,arguments);await refreshFollowDashboard();return result;};
 window.addEventListener('load',()=>refreshFollowDashboard());
 </script>
+
+<script>
+(function(){
+  var KEYS={areasupervisor:'supervisor',operationmanager:'manager',sectorhead:'sector'};
+  function collect(){
+    var L={supervisor:new Set(),manager:new Set(),sector:new Set()};
+    function add(k,v){v=String(v||'').trim();if(v)L[k].add(v);}
+    try{Object.values(BRANCH_FULL_MANAGEMENT_BY_NAME).forEach(function(o){add('supervisor',o.supervisor);add('manager',o.manager);add('sector',o.sector);});}catch(e){}
+    try{Object.values(BRANCH_MANAGEMENT_BY_NAME).forEach(function(o){add('manager',o.manager);add('sector',o.sector);});}catch(e){}
+    try{Object.values(BRANCH_MANAGEMENT_BY_CODE).forEach(function(o){add('manager',o.manager);add('sector',o.sector);});}catch(e){}
+    try{BRANCH_DIRECTORY.forEach(function(o){add('manager',o.operationManager);});}catch(e){}
+    return L;
+  }
+  var LISTS=null;
+  function setup(root){
+    if(!window.TomSelect)return;
+    LISTS=LISTS||collect();
+    var proto=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value');
+    (root||document).querySelectorAll('textarea#areasupervisor, textarea#operationmanager, textarea#sectorhead').forEach(function(ta){
+      if(ta.dataset.mgrEnh)return;
+      ta.dataset.mgrEnh='1';
+      ta.removeAttribute('readonly');
+      var sel=document.createElement('select');
+      sel.className='mgr-select';sel.setAttribute('dir','rtl');
+      sel.innerHTML='<option value=""></option>';
+      Array.from(LISTS[KEYS[ta.id]]).sort(function(a,b){return a.localeCompare(b,'ar');}).forEach(function(v){
+        var o=document.createElement('option');o.value=v;o.textContent=v;sel.appendChild(o);
+      });
+      ta.parentNode.insertBefore(sel,ta);
+      ta.style.display='none';
+      var ts=new TomSelect(sel,{create:true,createOnBlur:true,maxItems:1,closeAfterSelect:true,allowEmptyOption:true,
+        placeholder:'اختر أو اكتب...',plugins:['clear_button'],
+        render:{option_create:function(d,esc){return '<div class="create">إضافة: <strong>'+esc(d.input)+'</strong></div>';}}});
+      function sync(v){
+        v=String(v==null?'':v).trim();
+        if(v&&!ts.options[v])ts.addOption({value:v,text:v});
+        ts.setValue(v,true);
+      }
+      Object.defineProperty(ta,'value',{configurable:true,
+        get:function(){return proto.get.call(this);},
+        set:function(v){proto.set.call(this,v);sync(v);}});
+      ts.on('change',function(v){proto.set.call(ta,v||'');});
+      sync(proto.get.call(ta));
+      var f=ta.closest('form');
+      if(f&&!f.dataset.mgrReset){f.dataset.mgrReset='1';f.addEventListener('reset',function(){setTimeout(function(){f.querySelectorAll('textarea[data-mgr-enh]').forEach(function(t){t.value='';});},0);});}
+    });
+  }
+  window.__setupMgrSelects=setup;
+  var orig=window.ensureRegionalForm;
+  if(typeof orig==='function'){
+    window.ensureRegionalForm=function(){
+      var r=orig.apply(this,arguments);
+      var f=document.getElementById('regionalForm');
+      if(f){
+        Array.from(f.querySelectorAll('select.mgr-select')).forEach(function(sl){var n=sl.nextElementSibling;if(n&&n.classList.contains('ts-wrapper'))n.remove();sl.remove();});
+        f.querySelectorAll('textarea[data-mgr-enh]').forEach(function(t){delete t.dataset.mgrEnh;t.style.display='';});
+        setup(f);
+      }
+      return r;
+    };
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setup(document);});else setup(document);
+})();
+</script>
+<style>.mgr-select{width:100%}</style>
 </body>
 
 </html>
