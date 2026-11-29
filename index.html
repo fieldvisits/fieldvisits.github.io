@@ -2,10 +2,27 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="refresh" content="0; url=/7-index.html">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>الزيارات الميدانية</title>
 </head>
 <body>
-<p style="font-family:sans-serif;text-align:center;margin-top:40px">جاري فتح التطبيق... <a href="/7-index.html">اضغط هنا إذا لم يفتح تلقائيًا</a></p>
+<script>
+(function () {
+  var BLOCK = "  { const carTypeEl = form ? form.querySelector('select[id=\"carType\"]') : null; const carTypeValue = String((visitData ? visitData.carType : carTypeEl ? carTypeEl.value : \"\") ?? \"\").trim(); if (carTypeValue) { printWindow.document.write('<tr><th style=\"width:' + (isMediumFinanceReport ? '30%' : '38%') + ';text-align:right;background-color:#f2f2f2;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-weight:bold;vertical-align:middle\">نوع السيارة</th><td style=\"width:' + (isMediumFinanceReport ? '70%' : '62%') + ';text-align:right;vertical-align:middle\"><strong>' + printEscape(carTypeValue) + '</strong></td></tr>'); printed.add(\"carType\"); } }  ";
+  var ANCHOR = "  form.querySelectorAll('.form-section').forEach(section => {";
+  try {
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", "7-index.html?v=" + Date.now(), false);
+    xhr.send(null);
+    var html = xhr.responseText || "";
+    if (html.indexOf(ANCHOR) !== -1) html = html.replace(ANCHOR, BLOCK + ANCHOR);
+    document.open();
+    document.write(html);
+    document.close();
+  } catch (err) {
+    document.body.textContent = "تعذر تحميل البرنامج: " + err;
+  }
+})();
+</script>
 </body>
 </html>
