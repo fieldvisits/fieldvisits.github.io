@@ -12,8 +12,6 @@
   var INJECT = " if (caption === \"معلومات أساسية\") { const carTypeEl = form ? form.querySelector('select[id=\"carType\"]') : null; const carTypeValue = String((visitData ? visitData.carType : carTypeEl ? carTypeEl.value : \"\") ?? \"\").trim(); if (carTypeValue && !printed.has(\"__fvCarTypeRow\")) { printWindow.document.write('<tr><th style=\"width:' + (isMediumFinanceReport ? '30%' : '38%') + ';text-align:right;background-color:#f2f2f2;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-weight:bold;vertical-align:middle\">نوع السيارة</th><td style=\"width:' + (isMediumFinanceReport ? '70%' : '62%') + ';text-align:right;vertical-align:middle\"><strong>' + printEscape(carTypeValue) + '</strong></td></tr>'); printed.add(\"__fvCarTypeRow\"); printed.add(\"carType\"); } }";
 
 
-
-
   var FS_OLD = "const fontSize = document.getElementById(\"fontSize\")?.value || \"15px\";";
   var FS_NEW = "const fontSize = (window.__fvFS || document.getElementById(\"fontSize\")?.value || \"15px\");";
   var CSS_ANCHOR = "  printWindow.document.write(\"html,body,th,td,tr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }\");";
@@ -39,3 +37,7 @@
     document.write(html);
     document.close();
   } catch (err) {
+    document.body.textContent = "تعذر تحميل البرنامج: " + err;
+  }
+})();
+</script>
