@@ -17,8 +17,8 @@
   var CSS_ANCHOR = "  printWindow.document.write(\"html,body,th,td,tr { -webkit-print-color-adjust: exact; print-color-adjust: exact; }\");";
   var CSS_ADD = " printWindow.document.write(\"html,body{-webkit-text-size-adjust:none;text-size-adjust:none;} body, .visit-report-table th, .visit-report-table td, .visit-report-table th *, .visit-report-table td * { font-size: \" + fontSize + \" !important; }\");";
   var FS_SCRIPT = "<script>document.addEventListener('change',function(e){var t=e.target;if(t&&t.id==='fontSize'){window.__fvFS=t.value;try{localStorage.setItem('fvFS',t.value)}catch(_){}}},true);document.addEventListener('DOMContentLoaded',function(){try{var s=localStorage.getItem('fvFS'),el=document.getElementById('fontSize');if(s&&el&&[].some.call(el.options,function(o){return o.value===s})){el.value=s;window.__fvFS=s}}catch(_){}});<\/script>";
-  var LT_OLD = "`تقرير زيارة ${visitSubject} - ${visitTypeLabel}`,";
-  var LT_NEW = "`تقرير زيارة ${String(visitSubject).slice(0, Math.max(10, 120 - 15 - String(visitTypeLabel).length)).trim()} - ${visitTypeLabel}`,";
+  var LT_OLD = "  return safe.length > 120 ? safe.slice(0, 120).trim() : safe;";
+  var LT_NEW = "  return safe;";
   var TT_ANCHOR = "  const visitSubject = (clientName || companyName || \"بدون اسم\").trim();";
   var TT_ADD = " if (effectiveVisitType === \"car\" || effectiveVisitType === \"car2\") { const __ctEl = form ? form.querySelector('#carType') : null; const __ct = String((visitData ? visitData.carType : __ctEl ? __ctEl.value : \"\") ?? \"\").trim(); if (__ct) visitTypeLabel = visitTypeLabel + \" - \" + __ct; }";
   var NT_ANCHOR = "    \"عنوان النشاط غير مطابق للسجل\",";
