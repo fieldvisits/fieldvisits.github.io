@@ -34,6 +34,28 @@
     if (html.indexOf(LT_OLD) !== -1) html = html.replace(LT_OLD, LT_NEW);
     if (html.indexOf(FS_OLD) !== -1) html = html.replace(FS_OLD, FS_NEW);
     if (html.indexOf(CSS_ANCHOR) !== -1) html = html.replace(CSS_ANCHOR, CSS_ANCHOR + CSS_ADD);
+    try {
+      var MA = "function normalizeBranchManagementKey(value) {";
+      var mi = html.indexOf(MA);
+      if (mi !== -1) {
+        var mx = new XMLHttpRequest();
+        mx.open("GET", "mgmt-update.js?v=" + Date.now(), false);
+        mx.send(null);
+        var mt = mx.status === 200 ? (mx.responseText || "") : "";
+        if (mt.indexOf("BRANCH_FULL_MANAGEMENT_BY_NAME") !== -1 && /\}\)\(\);\s*$/.test(mt)) html = html.slice(0, mi) + mt + "\n" + html.slice(mi);
+      }
+    } catch (e1) {}
+    try {
+      var si = html.indexOf('id="smeForm"');
+      if (si !== -1) {
+        var oi = html.indexOf('<textarea id="operationmanager"></textarea>', si);
+        var ci = oi === -1 ? -1 : html.indexOf('</div>', oi);
+        if (ci !== -1 && ci - si < 20000 && html.slice(si, ci).indexOf('id="sectorhead"') === -1) {
+          ci += 6;
+          html = html.slice(0, ci) + '<div class="form-group"><label>رئيس القطاع</label><textarea id="sectorhead"></textarea></div>' + html.slice(ci);
+        }
+      }
+    } catch (e2) {}
     var bi = html.lastIndexOf("</body>");
     if (bi !== -1) html = html.slice(0, bi) + FS_SCRIPT + html.slice(bi);
     document.open();
