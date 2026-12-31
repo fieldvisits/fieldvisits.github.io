@@ -68,6 +68,13 @@
         }
       }
     } catch (eFV) {}
+    try {
+      // عمود «كود العميل» في تصدير Excel لجميع الحالات (عمود واحد بعد اسم العميل)
+      var CC_HDR_RE = /("اسم العميل",)(\r?\n)([ \t]*)("محافظة الزيارة",)/;
+      var CC_ROW_RE = /(visit\.clientName,)(\r?\n)([ \t]*)(visit\.visitGovernorate \|\| visit\.governorate)/;
+      if (CC_HDR_RE.test(html)) html = html.replace(CC_HDR_RE, "$1$2$3\"كود العميل\",$2$3$4");
+      if (CC_ROW_RE.test(html)) html = html.replace(CC_ROW_RE, "$1$2$3visit.clientCode || \"\",$2$3$4");
+    } catch (eCC) {}
     document.open();
     document.write(html);
     document.close();
